@@ -1,0 +1,6 @@
+{
+  "name": "الدعوة المباركة — قراءة واستماع",
+  "description": "مكتبة تفاعلية لقراءة واستماع آيات وأدعية الدعوة المباركة مرتبة في مجلدات حسب أبواب الكتاب مع تلاوات قرآنية خاشعة وقراءة صوتية للأدعية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

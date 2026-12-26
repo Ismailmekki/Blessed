@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-quran: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+}
+
+:root {
+  --canvas: #ffffff;
+  --surface: #f2f7f3;
+  --surface-elevated: #ffffff;
+  --border: #d5e5da;
+  --border-subtle: #e7f1ea;
+  --ink: #0d2418;
+  --ink-secondary: #294938;
+  --ink-muted: #50705f;
+  --accent: #0f6b3a;
+  --accent-hover: #0b522c;
+  --accent-soft: #e6f3eb;
+  --bronze: #157347;
+  --bronze-soft: #e9f5ee;
+  --quran-font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+}
+
+html[data-quran-font="uthmani"] {
+  --quran-font-family: "Scheherazade New", "Amiri", "Traditional Arabic", serif;
+}
+
+html[data-quran-font="amiri"] {
+  --quran-font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+}
+
+html[data-quran-font="naskh"] {
+  --quran-font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+
+.theme-sepia {
+  --canvas: #f1f7f2;
+  --surface: #e4efe6;
+  --surface-elevated: #f8fcf9;
+  --border: #c9decf;
+  --border-subtle: #dcebe0;
+  --ink: #0c2216;
+  --ink-secondary: #274635;
+  --ink-muted: #4b6b5a;
+  --accent: #0d5c32;
+  --accent-hover: #094525;
+  --accent-soft: #d7ecdf;
+  --bronze: #13683f;
+  --bronze-soft: #dceee2;
+}
+
+.dark {
+  --canvas: #09130d;
+  --surface: #102016;
+  --surface-elevated: #14281c;
+  --border: #203c2c;
+  --border-subtle: #172e21;
+  --ink: #f1f7f3;
+  --ink-secondary: #c3d8cb;
+  --ink-muted: #8aa897;
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --accent-soft: #103020;
+  --bronze: #6ee7b7;
+  --bronze-soft: #112d20;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+}
+
+.font-quran {
+  font-family: var(--quran-font-family);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ayah-end-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55em;
+  height: 1.55em;
+  padding-inline: 0.25em;
+  margin-inline: 0.22em;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background-color: color-mix(in srgb, var(--accent-soft) 65%, transparent);
+  color: var(--accent);
+  font-family: var(--font-quran);
+  font-size: 0.62em;
+  line-height: 1;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar matching white & green palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
